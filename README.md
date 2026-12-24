@@ -1,6 +1,6 @@
 # ServerCloner
 
-An [Equicord](https://github.com/Equicord/Equicord) plugin that copies a Discord server's layout to a new server or to one you already manage.
+A [Vencord](https://github.com/Vendicated/Vencord) and [Equicord](https://github.com/Equicord/Equicord) plugin that copies a Discord server's layout to a new server or to one you already manage.
 
 Right click a server, choose **Copy Server**, pick where it goes and what to copy.
 
@@ -30,32 +30,44 @@ Right click a server, choose **Copy Server**, pick where it goes and what to cop
 - Role icons and gradient role colors
 - Permissions given to a single member, unless that member is already in the target server
 
+## Supported clients
+
+| Client | Supported |
+| --- | --- |
+| Vencord on Discord Stable, PTB and Canary | Yes |
+| Equicord on Discord Stable, PTB and Canary | Yes |
+| Vesktop | Yes |
+| Equibop | Yes |
+| Browser extension and userscript | Yes |
+| BetterDiscord and other mods | No |
+
+It works on Windows, Linux and macOS.
+
 ## Installation
 
-You need Equicord [installed from source](https://github.com/Equicord/Equicord#installing--uninstalling).
+Custom plugins need a source install of [Vencord](https://docs.vencord.dev/installing/) or [Equicord](https://github.com/Equicord/Equicord#installing--uninstalling). The normal installer does not support them.
 
-1. Clone this repository into your `userplugins` folder:
+1. Open your Vencord or Equicord folder and clone this repository into `src/userplugins`:
 
    ```sh
-   cd Equicord
    git clone https://github.com/LNTR612/ServerCloner.git src/userplugins/ServerCloner
    ```
 
-2. Build and inject:
+2. Build it for your client:
 
-   ```sh
-   pnpm build
-   pnpm inject
-   ```
+   | Client | What to do |
+   | --- | --- |
+   | **Discord** | Run `pnpm build`, then `pnpm inject` |
+   | **Vesktop** | Run `pnpm build`. In Vesktop's settings press **Open Developer Settings** and set **Vencord Location** to Vencord's `dist` folder |
+   | **Equibop** | Run `pnpm build`. In Equibop's settings press **Open Developer Settings** and set **Equicord Location** to Equicord's `dist` folder |
+   | **Browser** | Run `pnpm buildWeb` and install the extension from the `dist` folder |
 
-3. Fully restart Discord. The plugin is on by default, and you can turn it off in **Settings > Plugins > ServerCloner**.
+3. Fully restart your client. The plugin is on by default, and you can turn it off in the **Plugins** settings.
 
 ### Updating
 
 ```sh
-cd src/userplugins/ServerCloner
-git pull
-cd ../../..
+git -C src/userplugins/ServerCloner pull
 pnpm build
 ```
 
