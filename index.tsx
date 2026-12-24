@@ -300,7 +300,7 @@ const CloneModal = ErrorBoundary.wrap(({ source, ...props }: RenderModalProps & 
 export default definePlugin({
     name: "ServerCloner",
     description: "Right click a server to copy its name, icon, roles, channels and permissions to a new server or one you manage.",
-    authors: [{ name: "LNTR612", id: 0n }],
+    authors: [{ name: "LNTR612", id: 780385670183125034n }],
     enabledByDefault: true,
 
     contextMenus: {

@@ -104,4 +104,6 @@ Client mods are against Discord's Terms of Service, and copying into an existing
 
 ## License
 
-[GPL-3.0-or-later](LICENSE)
+Copyright (c) 2026 LNTR612
+
+Licensed under [GPL-3.0-or-later](LICENSE).
