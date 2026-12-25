@@ -1,6 +1,6 @@
 # ServerCloner
 
-A [Vencord](https://github.com/Vendicated/Vencord) and [Equicord](https://github.com/Equicord/Equicord) plugin that copies a Discord server's layout to a new server or to one you already manage.
+A [Vencord](https://github.com/Vendicated/Vencord), [Equicord](https://github.com/Equicord/Equicord) and [Sunbird](https://github.com/sunbird-tools/sunbird) plugin that copies a Discord server's layout to a new server or to one you already manage.
 
 Right click a server, choose **Copy Server**, pick where it goes and what to copy.
 
@@ -39,11 +39,14 @@ Right click a server, choose **Copy Server**, pick where it goes and what to cop
 | Vesktop | Yes |
 | Equibop | Yes |
 | Browser extension and userscript | Yes |
+| Sunbird on desktop | Yes, with the Rust version in [`sunbird`](sunbird) |
 | BetterDiscord and other mods | No |
 
 It works on Windows, Linux and macOS.
 
 ## Installation
+
+### Vencord and Equicord
 
 Custom plugins need a source install of [Vencord](https://docs.vencord.dev/installing/) or [Equicord](https://github.com/Equicord/Equicord#installing--uninstalling). The normal installer does not support them.
 
@@ -64,11 +67,30 @@ Custom plugins need a source install of [Vencord](https://docs.vencord.dev/insta
 
 3. Fully restart your client. The plugin is on by default, and you can turn it off in the **Plugins** settings.
 
-### Updating
+#### Updating
 
 ```sh
 git -C src/userplugins/ServerCloner pull
 pnpm build
+```
+
+### Sunbird
+
+1. In Discord open **Settings**, then **Sunbird**, then **Plugins**.
+2. Press **Install from URL** and paste this link:
+
+   ```
+   https://github.com/LNTR612/ServerCloner/blob/main/sunbird/server-cloner.wasm
+   ```
+
+You can also download [`server-cloner.wasm`](sunbird/server-cloner.wasm) and use **Install from File**. The right click menu needs the desktop client, so it does not work on Android or iOS.
+
+To build it yourself you need the toolchain in [`rust-toolchain.toml`](sunbird/rust-toolchain.toml) and `wasm-opt` from Binaryen:
+
+```sh
+cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev 8e0c24c295da665348d41b80b45263229f375b1c plugin-pack
+cd sunbird
+plugin-pack server-cloner --out dist
 ```
 
 ## Usage
